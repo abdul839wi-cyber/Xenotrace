@@ -381,7 +381,7 @@ export default function CompanyDetailsPage() {
     setPublishMsg(null);
 
     try {
-      const json = await authFetch("/api//publish", {
+      const json = await authFetch("/api/decoy/publish", {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ overwrite: true }),
