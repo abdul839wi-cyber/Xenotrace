@@ -1,0 +1,47 @@
+type Organization @table {
+  name: String!
+  createdAt: Timestamp!
+  contactEmail: String
+  industry: String
+  subscriptionTier: String
+}
+
+type User @table {
+  organization: Organization
+  email: String!
+  displayName: String!
+  role: String!
+  createdAt: Timestamp!
+  lastLoginAt: Timestamp
+}
+
+type Honeypot @table {
+  organization: Organization
+  name: String!
+  type: String!
+  status: String!
+  createdAt: Timestamp!
+  description: String
+  deploymentLocation: String
+}
+
+type ThreatEvent @table {
+  organization: Organization
+  honeypot: Honeypot
+  detectedAt: Timestamp!
+  type: String!
+  severity: String!
+  status: String!
+  summary: String
+  attackerIP: String
+}
+
+type ThreatAnalysis @table {
+  threatEvent: ThreatEvent
+  analysisTimestamp: Timestamp!
+  aiScore: Int!
+  recommendedActions: String!
+  scamPatternsIdentified: String
+  attackerMotives: String
+  dataExposed: String
+}
