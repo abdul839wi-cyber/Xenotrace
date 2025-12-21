@@ -163,7 +163,7 @@ export default function CompanyDetailsPage() {
   // ✅ publish-to- state
   const [publishing, setPublishing] = useState(false);
   const [publishMsg, setPublishMsg] = useState<string | null>(null);
-  const _SITE_URL = "https://xenotrace-.web.app/";
+  const _SITE_URL = "https://xenotrace-decoy.web.app/";
 
   const completion = useMemo(() => {
     const checks = [
